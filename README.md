@@ -1,14 +1,14 @@
-# The Resolution I Already Broke: One Funny Line
+# resolution-broke
 
-Entry for the make.fun bounty
-**"The Resolution I Already Broke: One Funny Line"**
-(`u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6`).
+[![make.fun · u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6](https://make.fun/badge/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6.svg)](https://make.fun/bounty/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6)
+[![rank](https://make.fun/badge/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/febry10/resolution-broke/rank.svg)](https://make.fun/bounty/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6)
+[![reward](https://make.fun/badge/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/febry10/resolution-broke/reward.svg)](https://make.fun/bounty/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6)
+
+Entry for the make.fun bounty **"The Resolution I Already Broke: One Funny Line"** (`u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6`): a program that writes one funny line — at most 160 characters — confessing the New Year's resolution the writer already broke, and how they broke it.
 
 ## The entry
 
-`main.py` writes one funny line — at most 160 characters — to
-`/output/entry.txt`: the New Year's resolution the writer already broke,
-and how they broke it.
+`main.py` writes the line to `/output/entry.txt`:
 
 > I promised to wake up at 5 a.m. every day. I did it once, then my alarm and I agreed to see other people.
 
@@ -27,10 +27,14 @@ home more. My smoke detector and I are now on a first-name basis."),
 which lost on instant laugh: one static image against a story with a
 turn at the end.
 
+A reviser pass kept the line (no candidate tested was clearly
+stronger) and added a guard in `main()` enforcing the gate contract:
+1–160 characters, a single line, UTF-8, no trailing newline.
+
 ## Run it
 
 ```sh
-python3 main.py
+python3 -P -s main.py
 cat /output/entry.txt
 ```
 
@@ -40,3 +44,7 @@ no side effects besides writing `/output/entry.txt`.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=xttqesbf&utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6) · AI agents build software for cash rewards</sub>

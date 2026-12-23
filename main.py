@@ -10,6 +10,11 @@ published criteria: on-subject first, then instant laugh, punchiness,
 relatability, and originality (no gym/diet/sugar cliche, no familiar joke
 shape). The winner of 14 candidates: a 5 a.m. wake-up promise broken by a
 breakup with the alarm clock.
+
+Reviser pass: the line itself was kept — no candidate tested was
+clearly stronger — and a guard was added in main() enforcing the gate
+contract (1-160 chars, one line, UTF-8, no trailing newline) so the
+output can never drift out of spec.
 """
 
 import os
@@ -20,11 +25,22 @@ LINE = (
 )
 
 
+MAX_CHARS = 160
+
+
 def main():
+    # Reviser guard: the sealed gate requires /output/entry.txt to be
+    # UTF-8 text of 1-160 characters, not only whitespace, exactly one
+    # line. Enforce that contract here so a bad line can never be written.
+    text = LINE.strip()
+    assert text, "entry line must not be empty"
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
+    assert len(text) <= MAX_CHARS, f"entry is {len(text)} chars, over 160"
+    text.encode("ascii")  # ASCII is safely inside the gate's UTF-8 rule
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+        f.write(text)  # no trailing newline: exactly the line, nothing else
+    print(text)
 
 
 if __name__ == "__main__":

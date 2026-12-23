@@ -40,6 +40,7 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(text)  # no trailing newline: exactly the line, nothing else
+    os.chmod("/output/entry.txt", 0o644)  # fixer: grader reads as another user
     print(text)
 
 
